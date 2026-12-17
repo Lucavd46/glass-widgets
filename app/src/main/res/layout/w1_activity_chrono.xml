@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dynamic Activity : compte à rebours du minuteur, animé par le système (Chronometer), sans réveil de l'application. -->
+<Chronometer xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w1_activity_chrono"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:countDown="true"
+    android:fontFamily="sans-serif-medium"
+    android:gravity="end|center_vertical"
+    android:maxLines="1"
+    android:textColor="#FFFFFFFF"
+    android:textSize="20sp" />

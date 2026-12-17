@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Agent W1 : système & multimédia -->
+    <string name="w1_listener_label">GLASS Widgets — musique et activités</string>
+    <string name="w1_bubble_service_label">Bulle Dynamic Activity</string>
+</resources>
