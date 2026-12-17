@@ -7,3 +7,5 @@ build/
 .idea/
 *.iml
 .kotlin/
+dist/
+test-results/

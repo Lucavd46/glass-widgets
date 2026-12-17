@@ -14,3 +14,5 @@
 # Glance receivers / workers are referenced from the manifest
 -keep class * extends androidx.glance.appwidget.GlanceAppWidgetReceiver
 -keep class * extends androidx.work.ListenableWorker { <init>(...); }
+# Glance instancie les ActionCallback par réflexion (nom de classe)
+-keep class * implements androidx.glance.appwidget.action.ActionCallback { <init>(); }
