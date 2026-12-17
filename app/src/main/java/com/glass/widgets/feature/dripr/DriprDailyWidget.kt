@@ -171,7 +171,7 @@ class NextOutfitAction : ActionCallback {
         val repo = AppContainer.get(context).widgetConfigs
         val cfg = repo.getOrCreate(id, WidgetType.DRIPR_DAILY)
         repo.updateSettings(id, WidgetType.DRIPR_DAILY, mapOf(DriprDailyWidget.KEY_INDEX to (cfg.settingInt(DriprDailyWidget.KEY_INDEX, 0) + 1).toString()))
-        DriprDailyWidget().update(context, glanceId)
+        com.glass.widgets.core.glance.GlassRefresh.refresh(context, DriprDailyWidget(), glanceId)
     }
 }
 

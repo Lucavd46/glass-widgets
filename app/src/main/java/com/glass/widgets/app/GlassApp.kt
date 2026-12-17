@@ -13,6 +13,6 @@ class GlassApp : Application(), Configuration.Provider {
         super.onCreate()
         AppContainer.get(this)
         FeatureWiring.wire(this)
-        WeatherWorker.schedule(this)
+        runCatching { WeatherWorker.schedule(this) }
     }
 }

@@ -23,24 +23,9 @@ import kotlinx.coroutines.withContext
  * couleurs extraites de la pochette pour Music Glass). Reprend exactement le flux de [GlassAppWidget.provideGlance]
  * mais remplace les couleurs du style avant le rendu du verre.
  *
- * Limite : [GlassAppWidget.renderPreview] (aperçu dans l'app) n'est pas surchargeable et utilise le style de base.
  */
-abstract class StyledGlassWidget<D>(type: WidgetType) : GlassAppWidget<D>(type) {
-    /** Style effectivement utilisé pour le verre. Par défaut : style de l'instance. */
-    open fun adjustStyle(context: Context, config: WidgetInstanceConfig, data: D): WidgetStyle = config.style
-
-    override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val appWidgetId = GlanceAppWidgetManager(context).getAppWidgetId(id)
-        val base = AppContainer.get(context).widgetConfigs.getOrCreate(appWidgetId, type)
-        val data = loadData(context, base)
-        val config = base.copy(style = runCatching { adjustStyle(context, base, data) }.getOrDefault(base.style))
-        val bg = loadBackground(context, config)
-        val action = backgroundAction(context, config)
-        provideContent {
-            GlassScaffold(config.style, bg, action) { palette -> Content(data, config, palette) }
-        }
-    }
-}
+abstract class StyledGlassWidget<D>(type: WidgetType) : GlassAppWidget<D>(type)
+// adjustStyle et le rechargement en session sont désormais fournis par GlassAppWidget (socle), aperçus compris.
 
 /** Application lançable installée. */
 data class AppEntry(val packageName: String, val label: String)

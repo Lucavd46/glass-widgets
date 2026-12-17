@@ -155,6 +155,12 @@ class GlassAppUiTest {
     }
 
     @Test fun featureDeepLinkWithoutRegisteredScreenShowsFallback() {
+        // L'application intégrée enregistre tous les écrans : on retire celui-ci pour tester le repli.
+        val saved = com.glass.widgets.core.contracts.FeatureRegistry.screens.remove(WidgetType.MEMORIES)
+        try { fallbackCase() } finally { if (saved != null) com.glass.widgets.core.contracts.FeatureRegistry.screens[WidgetType.MEMORIES] = saved }
+    }
+
+    private fun fallbackCase() {
         launch(FakeUiServices(), DeepLink.Feature(WidgetType.MEMORIES, 12))
         compose.onNodeWithText("Personnaliser ce widget").assertIsDisplayed()
         compose.onAllNodesWithText("Memories").fetchSemanticsNodes().isNotEmpty().let(::assertTrue)

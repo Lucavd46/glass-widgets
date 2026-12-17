@@ -226,7 +226,7 @@ class StartTimerCallback : ActionCallback {
     override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) {
         val minutes = parameters[KEY] ?: return
         TimerManager.start(context, minutes)
-        DynamicActivityWidget().update(context, glanceId)
+        com.glass.widgets.core.glance.GlassRefresh.refresh(context, DynamicActivityWidget(), glanceId)
         com.glass.widgets.app.WidgetUpdater.updateType(context, WidgetType.DYNAMIC_ACTIVITY)
     }
 

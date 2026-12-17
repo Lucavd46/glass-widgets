@@ -5,6 +5,12 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.widget.RemoteViews
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.glance.currentState
+import com.glass.widgets.core.style.WidgetStyle
 import androidx.compose.ui.unit.DpSize
 import androidx.glance.GlanceId
 import androidx.glance.action.Action
@@ -50,24 +56,42 @@ abstract class GlassAppWidget<D>(val type: WidgetType) : GlanceAppWidget() {
     open suspend fun loadBackground(context: Context, config: WidgetInstanceConfig): Bitmap? =
         ImageLoading.decodeSampled(context, config.style.backgroundImageUri, GlassRenderer.MAX_SIDE_PX)
 
+    /** Permet d'ajuster le style à partir des données (apparence dynamique, couleurs de pochette…). */
+    open fun adjustStyle(context: Context, config: WidgetInstanceConfig, data: D): WidgetStyle = config.style
+
+    private class Snapshot<D>(val config: WidgetInstanceConfig, val data: D, val bg: Bitmap?)
+
+    private suspend fun snapshot(context: Context, base: WidgetInstanceConfig): Snapshot<D> {
+        val data = loadData(context, base)
+        val config = base.copy(style = runCatching { adjustStyle(context, base, data) }.getOrDefault(base.style))
+        return Snapshot(config, data, loadBackground(context, config))
+    }
+
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val appWidgetId = GlanceAppWidgetManager(context).getAppWidgetId(id)
-        val config = AppContainer.get(context).widgetConfigs.getOrCreate(appWidgetId, type)
-        val data = loadData(context, config)
-        val bg = loadBackground(context, config)
-        val action = backgroundAction(context, config)
+        val repo = AppContainer.get(context).widgetConfigs
+        val initialConfig = repo.getOrCreate(appWidgetId, type)
+        val initial = snapshot(context, initialConfig)
         provideContent {
-            GlassScaffold(config.style, bg, action) { palette -> Content(data, config, palette) }
+            // Rechargement pendant une session ouverte : changement de configuration (Room) ou version (GlassRefresh).
+            val version = currentState(GlassRefresh.VERSION) ?: 0L
+            val observed by remember(appWidgetId) { repo.observe(appWidgetId) }.collectAsState(initialConfig)
+            val cfg = observed ?: initialConfig
+            val snap by produceState(initial, version, cfg) {
+                if (version != 0L || cfg != initialConfig) value = snapshot(context, cfg)
+            }
+            GlassScaffold(snap.config.style, snap.bg, backgroundAction(context, snap.config)) { palette ->
+                Content(snap.data, snap.config, palette)
+            }
         }
     }
 
     /** Rendu hors écran d'accueil pour les aperçus interactifs de l'app. */
     @OptIn(ExperimentalGlanceRemoteViewsApi::class)
     suspend fun renderPreview(context: Context, config: WidgetInstanceConfig, size: DpSize): RemoteViews {
-        val data = loadData(context, config)
-        val bg = loadBackground(context, config)
+        val snap = snapshot(context, config)
         return GlanceRemoteViews().compose(context, size) {
-            GlassScaffold(config.style, bg, null) { palette -> Content(data, config, palette) }
+            GlassScaffold(snap.config.style, snap.bg, null) { palette -> Content(snap.data, snap.config, palette) }
         }.remoteViews
     }
 }

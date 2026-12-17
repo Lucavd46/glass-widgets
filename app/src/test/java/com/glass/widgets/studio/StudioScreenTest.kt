@@ -31,6 +31,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
+import androidx.compose.ui.test.performSemanticsAction
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -85,10 +86,11 @@ class StudioScreenTest {
 
     @Test fun selectingAPresetAppliesIt() {
         val vm = show(StudioTarget.New(WidgetType.SMART_CLOCK))
-        compose.onNode(hasContentDescription("Modèle Néon")).performScrollTo().performClick()
+        // Action de clic sémantique (chemin TalkBack / Switch Access), indépendante du défilement de la rangée.
+        compose.onNode(hasContentDescription("Modèle Néon")).performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         compose.waitForIdle()
         assertTrue("style=${vm.state.value.style}", presetMatches(vm.state.value.style, StylePresets.Neon))
-        compose.onNode(hasContentDescription("Modèle Teinté")).performClick()
+        compose.onNode(hasContentDescription("Modèle Teinté")).performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         compose.waitForIdle()
         assertTrue(presetMatches(vm.state.value.style, StylePresets.Tinted))
     }

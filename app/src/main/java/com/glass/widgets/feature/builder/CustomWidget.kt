@@ -304,7 +304,7 @@ class CounterActionCallback : ActionCallback {
         val cfg = repo.getOrCreate(appWidgetId, WidgetType.CUSTOM)
         val next = BuilderCounters.apply(cfg.settingInt(counterKey(elementId), 0), delta)
         repo.updateSettings(appWidgetId, WidgetType.CUSTOM, mapOf(counterKey(elementId) to next.toString()))
-        CustomWidget().update(context, glanceId)
+        com.glass.widgets.core.glance.GlassRefresh.refresh(context, CustomWidget(), glanceId)
     }
 
     companion object {

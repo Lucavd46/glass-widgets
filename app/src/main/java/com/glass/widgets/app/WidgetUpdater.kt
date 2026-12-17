@@ -6,7 +6,6 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import androidx.glance.appwidget.GlanceAppWidgetManager
-import androidx.glance.appwidget.updateAll
 import com.glass.widgets.core.model.WidgetType
 
 /** Point unique pour rafraîchir les widgets (évite les rafraîchissements inutiles). */
@@ -14,7 +13,7 @@ object WidgetUpdater {
     /** Rafraîchit toutes les instances d'un type, s'il en existe. */
     suspend fun updateType(context: Context, type: WidgetType) {
         if (instanceIds(context, type).isEmpty()) return
-        WidgetRegistry.widget(type).updateAll(context)
+        com.glass.widgets.core.glance.GlassRefresh.refreshAll(context, WidgetRegistry.widget(type))
     }
 
     suspend fun updateTypes(context: Context, vararg types: WidgetType) = types.forEach { updateType(context, it) }
@@ -23,7 +22,7 @@ object WidgetUpdater {
     suspend fun updateInstance(context: Context, appWidgetId: Int) {
         val type = AppContainer.get(context).widgetConfigs.get(appWidgetId)?.type ?: return
         val glanceId = runCatching { GlanceAppWidgetManager(context).getGlanceIdBy(appWidgetId) }.getOrNull() ?: return
-        WidgetRegistry.widget(type).update(context, glanceId)
+        com.glass.widgets.core.glance.GlassRefresh.refresh(context, WidgetRegistry.widget(type), glanceId)
     }
 
     suspend fun updateEverything(context: Context) = WidgetType.entries.forEach { updateType(context, it) }
