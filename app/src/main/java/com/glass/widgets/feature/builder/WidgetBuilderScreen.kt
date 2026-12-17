@@ -1,11 +1,21 @@
 package com.glass.widgets.feature.builder
 
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 
-// STUB — signature figée, implémentée par l'agent Studio & Builder.
-// layoutId = null → nouvelle composition.
+/**
+ * Widget Builder : constructeur de widgets sans programmation.
+ * [layoutId] = null → nouvelle composition (galerie de modèles de départ).
+ */
 @Composable
 fun WidgetBuilderScreen(layoutId: Long?, onBack: () -> Unit) {
-    Text("Widget Builder")
+    val context = LocalContext.current.applicationContext
+    val vm: BuilderViewModel = viewModel(
+        key = "builder:${layoutId ?: "new"}",
+        factory = viewModelFactory { initializer { BuilderViewModel.factory(context, layoutId) } },
+    )
+    BuilderContent(vm, onBack)
 }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Horloge du Widget Builder : TextClock se met à jour seul (aucun réveil de l'application). -->
+<TextClock xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/studio_builder_clock"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_vertical|start"
+    android:includeFontPadding="false"
+    android:maxLines="1"
+    android:ellipsize="end"
+    android:format12Hour="HH:mm"
+    android:format24Hour="HH:mm"
+    android:textColor="#FFFFFFFF"
+    android:textStyle="bold"
+    android:textSize="32sp" />
