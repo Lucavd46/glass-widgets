@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="studio_title">Widget Studio</string>
+    <string name="studio_builder_title">Widget Builder</string>
+    <string name="studio_builder_choose_layout">Choisir une composition</string>
+    <string name="studio_builder_clock_desc">Horloge</string>
+    <string name="studio_configure_title">Personnaliser le widget</string>
+</resources>
