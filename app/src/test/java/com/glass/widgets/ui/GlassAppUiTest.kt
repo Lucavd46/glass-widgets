@@ -5,13 +5,15 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextEquals
-import androidx.compose.ui.test.assertTouchHeightIsAtLeast
-import androidx.compose.ui.test.assertTouchWidthIsAtLeast
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
@@ -33,7 +35,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
+// Écran de la taille d'un Galaxy A56 (≈ 412 × 915 dp) pour que les cartes tiennent au-dessus de la barre basse.
+@Config(sdk = [34], qualifiers = "w412dp-h915dp-xxhdpi")
 class GlassAppUiTest {
     @get:Rule val compose = createComposeRule()
 
@@ -96,10 +99,12 @@ class GlassAppUiTest {
         compose.onNodeWithTag("tab_explore").performClick()
         compose.onNode(hasSetTextAction()).performTextInput("pomodoro")
         compose.onNodeWithTag("explore_list").performScrollToNode(hasTestTag("explore_card_focus"))
-        compose.onNodeWithText("Ajouter Focus aux favoris", useUnmergedTree = true).performClick()
+        compose.onNodeWithContentDescription("Ajouter Focus aux favoris").performScrollTo().performClick()
         compose.waitForIdle()
         assertEquals(setOf("focus"), s.settings.value.favoriteTypes)
-        compose.onNodeWithText("Ajouter à l'écran d'accueil").performClick()
+        compose.onNodeWithContentDescription("Retirer Focus des favoris").assertExists()
+        compose.onNodeWithText("Ajouter à l'écran d'accueil").performScrollTo().performClick()
+        compose.waitForIdle()
         assertEquals(WidgetType.FOCUS, s.pinRequests.single().first)
     }
 
@@ -109,18 +114,22 @@ class GlassAppUiTest {
         compose.onNodeWithTag("tab_explore").performClick()
         compose.onNode(hasSetTextAction()).performTextInput("pomodoro")
         compose.onNodeWithTag("explore_list").performScrollToNode(hasTestTag("explore_card_focus"))
-        compose.onNodeWithText("Ajouter à l'écran d'accueil").performClick()
+        compose.onNodeWithText("Ajouter à l'écran d'accueil").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertTrue(s.pinRequests.isEmpty())
         compose.onNodeWithText("Touchez « Widgets ».", substring = true).assertIsDisplayed()
         compose.onNodeWithText("Compris").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Compris").assertDoesNotExist()
     }
 
     @Test fun touchTargetsAreLargeEnough() {
         launch(FakeUiServices())
         com.glass.widgets.ui.shell.Tab.entries.forEach {
-            compose.onNodeWithTag("tab_${it.route}").assertTouchHeightIsAtLeast(56.dp).assertTouchWidthIsAtLeast(48.dp)
+            compose.onNodeWithTag("tab_${it.route}").assertHeightIsAtLeast(56.dp).assertWidthIsAtLeast(48.dp)
         }
         compose.onNodeWithTag("tab_create").performClick()
-        compose.onNodeWithText("Nouvelle composition").assertTouchHeightIsAtLeast(48.dp)
+        compose.onNodeWithText("Nouvelle composition").assertHeightIsAtLeast(56.dp)
     }
 
     @Test fun themeSelectorSwitchesAppTheme() {
@@ -149,5 +158,31 @@ class GlassAppUiTest {
         launch(FakeUiServices(), DeepLink.Feature(WidgetType.MEMORIES, 12))
         compose.onNodeWithText("Personnaliser ce widget").assertIsDisplayed()
         compose.onAllNodesWithText("Memories").fetchSemanticsNodes().isNotEmpty().let(::assertTrue)
+    }
+
+    @Test fun createTabPinsAndDeletesCompositionOnlyAfterConfirmation() {
+        val s = FakeUiServices()
+        s.builderLayouts.value = listOf(
+            com.glass.widgets.core.data.BuilderLayoutEntity(id = 7, name = "Matin", sizeClass = "S4x2", layoutJson = "{}", styleJson = "{}"),
+        )
+        launch(s)
+        compose.onNodeWithTag("tab_create").performClick()
+        compose.onNodeWithTag("create_list").performScrollToNode(hasTestTag("layout_7"))
+        compose.onNodeWithText("Poser").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(Triple(WidgetType.CUSTOM, null, 7L), s.pinRequests.single())
+
+        // Annuler ne supprime rien.
+        compose.onNodeWithContentDescription("Supprimer « Matin »").performScrollTo().performClick()
+        compose.onNodeWithText("Annuler").performClick()
+        compose.waitForIdle()
+        assertEquals(1, s.builderLayouts.value.size)
+
+        // Confirmer supprime réellement la composition.
+        compose.onNodeWithContentDescription("Supprimer « Matin »").performScrollTo().performClick()
+        compose.onNodeWithText("Supprimer").performClick()
+        compose.waitForIdle()
+        assertTrue(s.builderLayouts.value.isEmpty())
+        compose.onNodeWithText("Aucune composition").assertIsDisplayed()
     }
 }
