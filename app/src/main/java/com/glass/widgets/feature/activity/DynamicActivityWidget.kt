@@ -107,7 +107,7 @@ private fun Capsule(data: ActivityData, palette: GlassPalette, compactIdleAction
         is CapsuleContent.Notification -> InstalledApps.launchIntent(context, content.item.packageName)?.let { actionStartActivity(it) }
         else -> null
     }
-    var m = GlanceModifier.fillMaxWidth().height(56.dp).cornerRadius(28.dp).background(ColorProvider(ISLAND)).padding(horizontal = 8.dp)
+    var m = GlanceModifier.fillMaxWidth().height(minOf(56f, androidx.glance.LocalSize.current.height.value - 14f).coerceAtLeast(36f).dp).cornerRadius(28.dp).background(ColorProvider(ISLAND)).padding(horizontal = 8.dp)
     if (openApp != null) m = m.clickable(openApp)
     Row(m, verticalAlignment = Alignment.CenterVertically) {
         when (content) {
@@ -152,7 +152,8 @@ private fun Capsule(data: ActivityData, palette: GlassPalette, compactIdleAction
                 Spacer(GlanceModifier.width(10.dp))
                 if (compactIdleActions) {
                     Text("Minuteur", style = islandText(13f, FontWeight.Bold), maxLines = 1, modifier = GlanceModifier.defaultWeight())
-                    ActivityLogic.TIMER_PRESETS.forEach { min ->
+                    val presets = if (androidx.glance.LocalSize.current.width.value < 320f) listOf(5, 15, 25) else ActivityLogic.TIMER_PRESETS
+                    presets.forEach { min ->
                         TimerChip(min, compact = true, palette)
                         Spacer(GlanceModifier.width(4.dp))
                     }

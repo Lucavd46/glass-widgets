@@ -17,7 +17,7 @@ enum class Tab(val route: String, val label: String, val icon: ImageVector) {
     EXPLORE("explore", "Explorer", Icons.Filled.Explore),
     CREATE("create", "Créer", Icons.Filled.AddCircle),
     MINE("mine", "Mes widgets", Icons.Filled.Dashboard),
-    SETTINGS("settings", "Réglages", Icons.Filled.Settings),
+    SETTINGS("settings", "Paramètres", Icons.Filled.Settings),
 }
 
 /** Routes de navigation (onglets + écrans secondaires plein écran). */

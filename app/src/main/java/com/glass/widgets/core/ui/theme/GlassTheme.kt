@@ -10,6 +10,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -106,13 +107,19 @@ fun GlassTheme(
     content: @Composable () -> Unit,
 ) {
     val dark = when (themeMode) { ThemeMode.DARK -> true; ThemeMode.LIGHT -> false; ThemeMode.AUTO -> isSystemInDarkTheme() }
-    val tokens = glassTokens(dark, accent, highContrast, reduceMotion, largeTouch)
+    // Texte blanc sur l'accent : on assombrit une couleur trop claire pour garder un contraste ≥ 4,5:1 (WCAG AA).
+    val safeAccent = run {
+        var c = accent
+        repeat(6) { if (c.luminance() > 0.18f) c = androidx.compose.ui.graphics.lerp(c, Color.Black, 0.15f) }
+        c
+    }
+    val tokens = glassTokens(dark, safeAccent, highContrast, reduceMotion, largeTouch)
     val scheme = if (dark) darkColorScheme(
-        primary = accent, onPrimary = Color.White, secondary = Color(0xFF5AA9FF),
+        primary = safeAccent, onPrimary = Color.White, secondary = Color(0xFF5AA9FF),
         background = tokens.background, surface = tokens.backgroundAlt, onBackground = tokens.onGlass, onSurface = tokens.onGlass,
         surfaceVariant = Color(0xFF1C1C26), onSurfaceVariant = tokens.onGlassSecondary, error = tokens.danger,
     ) else lightColorScheme(
-        primary = accent, onPrimary = Color.White, secondary = Color(0xFF2F6FED),
+        primary = safeAccent, onPrimary = Color.White, secondary = Color(0xFF2F6FED),
         background = tokens.background, surface = tokens.backgroundAlt, onBackground = tokens.onGlass, onSurface = tokens.onGlass,
         surfaceVariant = Color(0xFFE3E6EF), onSurfaceVariant = tokens.onGlassSecondary, error = tokens.danger,
     )

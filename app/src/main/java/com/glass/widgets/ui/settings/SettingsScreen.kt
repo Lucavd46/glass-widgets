@@ -85,7 +85,7 @@ fun SettingsScreen(navigator: AppNavigator) {
     val missing = remember(tick) { PermissionCatalog.missingCount(PermissionCatalog.states(context)) }
 
     LazyColumn(Modifier.fillMaxSize().testTag("settings_list"), contentPadding = tabContentPadding(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item { TabHeader("Préférences", "Réglages") }
+        item { TabHeader("Préférences", "Paramètres") }
 
         item { SectionHeader("Apparence") }
         item {

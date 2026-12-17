@@ -77,7 +77,7 @@ data class GlassPalette(
             val base = if (lightBackground) Color(0xFF14161C) else Color.White
             val onGlass = base.copy(alpha = s.opacity)
             val secondary = base.copy(alpha = (s.opacity * 0.68f))
-            return GlassPalette(onGlass, secondary, Color(s.primaryColor.toInt()), dark || !lightBackground, s)
+            return GlassPalette(onGlass, secondary, readableAccent(s.primaryColor.toInt()), dark || !lightBackground, s)
         }
 
         private fun averageColor(s: WidgetStyle): Int {
@@ -86,6 +86,19 @@ data class GlassPalette(
             val g = (android.graphics.Color.green(a) + android.graphics.Color.green(b)) / 2
             val bl = (android.graphics.Color.blue(a) + android.graphics.Color.blue(b)) / 2
             return android.graphics.Color.rgb(r, g, bl)
+        }
+
+        /**
+         * Couleur d'accent utilisable comme fond de bouton sous un texte blanc : une couleur principale trop claire
+         * (blanc du modèle « Clair », pastels) est assombrie en gardant sa teinte ; un gris/blanc devient le bleu GLASS.
+         */
+        fun readableAccent(argb: Int): Color {
+            val hsv = FloatArray(3)
+            android.graphics.Color.colorToHSV(argb, hsv)
+            if (hsv[1] < 0.15f && luminance(argb) > 0.6f) return Color(0xFF3A7BFF)
+            if (luminance(argb) <= 0.62f) return Color(argb)
+            hsv[2] = minOf(hsv[2], 0.72f); hsv[1] = maxOf(hsv[1], 0.55f)
+            return Color(android.graphics.Color.HSVToColor(hsv))
         }
 
         fun luminance(c: Int): Float =
@@ -114,8 +127,13 @@ fun GlassScaffold(
         GlassRenderer.render(wPx, hPx, density, style, dark, backgroundImage)
     }
     val palette = remember(style, dark) { GlassPalette.from(style, dark) }
-    val shadowPadDp = style.normalized().shadow * 6f
-    val inner = (style.normalized().spacingDp + shadowPadDp).dp
+    // Marge intérieure proportionnelle : les formats d'une seule ligne (≈ 60 dp) gardent de la place pour 2 lignes de texte.
+    val n = style.normalized()
+    val shadowPadDp = n.shadow * 6f
+    val minSide = minOf(size.width.value, size.height.value)
+    val vInner = (minOf(n.spacingDp, minSide * 0.08f) + shadowPadDp * 0.6f).dp
+    // Horizontalement on garde de quoi dégager les coins arrondis (pilules des formats d'une ligne).
+    val hInner = (maxOf(minOf(n.spacingDp, size.width.value * 0.08f), minOf(n.cornerRadiusDp, size.height.value / 2f) * 0.45f) + shadowPadDp * 0.6f).dp
     var modifier = GlanceModifier.fillMaxSize()
     if (onClick != null) modifier = modifier.clickable(onClick)
     Box(modifier = modifier) {
@@ -125,7 +143,7 @@ fun GlassScaffold(
             contentScale = ContentScale.FillBounds,
             modifier = GlanceModifier.fillMaxSize().cornerRadius(style.cornerRadiusDp.dp),
         )
-        Box(modifier = GlanceModifier.fillMaxSize().padding(horizontal = inner, vertical = inner)) {
+        Box(modifier = GlanceModifier.fillMaxSize().padding(horizontal = hInner, vertical = vInner)) {
             content(palette)
         }
     }

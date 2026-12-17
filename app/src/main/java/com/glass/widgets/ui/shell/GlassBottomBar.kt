@@ -47,7 +47,7 @@ fun GlassBottomBar(current: Tab?, onSelect: (Tab) -> Unit, modifier: Modifier = 
         modifier
             .fillMaxWidth()
             .glass(shape, t.glassFillStrong, t.rimLight, t.rimDark, elevation = 18.dp)
-            .background(t.background.copy(alpha = if (t.dark) 0.55f else 0.35f))
+            .background(t.background.copy(alpha = if (t.dark) 0.88f else 0.72f)) // assez opaque pour masquer le contenu qui défile dessous
             .padding(6.dp)
             .selectableGroup()
             .testTag("bottom_bar"),
@@ -76,7 +76,7 @@ fun GlassBottomBar(current: Tab?, onSelect: (Tab) -> Unit, modifier: Modifier = 
                     Icon(tab.icon, null, tint = fg, modifier = Modifier.size(24.dp))
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        tab.label, color = fg, style = MaterialTheme.typography.labelSmall,
+                        tab.label, color = fg, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = androidx.compose.ui.unit.TextUnit.Unspecified, fontSize = androidx.compose.ui.unit.TextUnit(10.5f, androidx.compose.ui.unit.TextUnitType.Sp)),
                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                         maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
                     )

@@ -28,7 +28,7 @@ fun W4EmptyWidget(palette: GlassPalette, emoji: String, title: String, message: 
     Column(GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically, horizontalAlignment = Alignment.Start) {
         Text("$emoji  $title", style = palette.title(if (compact) 13f else 15f), maxLines = 1)
         Spacer(GlanceModifier.height(4.dp))
-        Text(message, style = palette.caption(11.5f), maxLines = if (compact) 2 else 3)
+        Text(message, style = palette.caption(11.5f), maxLines = if (androidx.glance.LocalSize.current.height.value < 100f) 1 else if (compact) 2 else 3)
     }
 }
 

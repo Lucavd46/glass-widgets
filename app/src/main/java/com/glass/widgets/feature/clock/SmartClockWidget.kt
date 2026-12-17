@@ -106,16 +106,25 @@ class SmartClockWidget : StyledGlassWidget<ClockData>(WidgetType.SMART_CLOCK) {
 @Composable
 private fun ClockTime(layout: ClockLayout, options: ClockOptions, palette: GlassPalette, modifier: GlanceModifier) {
     val context = LocalContext.current
-    val rv = clockRemoteViews(context, layout, options, palette.onGlass, palette.secondary, palette.style)
+    // Largeur réellement disponible pour l'heure (le bloc météo occupe le reste) → taille bornée pour ne jamais couper « 12:00 ».
+    val w = LocalSize.current.width.value - 24f
+    val avail = when (layout) {
+        ClockLayout.COMPACT -> w - 64f
+        ClockLayout.SQUARE -> w
+        ClockLayout.WIDE -> w - 118f
+        else -> w - 138f
+    }.coerceAtLeast(40f)
+    val rv = clockRemoteViews(context, layout, options, palette.onGlass, palette.secondary, palette.style, maxTimeDp = avail / 2.75f)
     AndroidRemoteViews(rv, modifier)
 }
 
 /** Construit le RemoteViews TextClock (couleurs, taille, format 12/24 h, alignement du Studio). */
-fun clockRemoteViews(context: Context, layout: ClockLayout, options: ClockOptions, color: Color, secondary: Color, style: WidgetStyle): RemoteViews {
+fun clockRemoteViews(context: Context, layout: ClockLayout, options: ClockOptions, color: Color, secondary: Color, style: WidgetStyle, maxTimeDp: Float = Float.MAX_VALUE): RemoteViews {
     val rv = RemoteViews(context.packageName, R.layout.w1_clock_time)
     val scale = style.normalized().textScale
     rv.setTextColor(R.id.w1_clock_time, color.toArgb())
-    rv.setTextViewTextSize(R.id.w1_clock_time, TypedValue.COMPLEX_UNIT_SP, layout.timeSp * scale)
+    // En dp (et non sp) : l'échelle de police système ne doit pas faire déborder la grande horloge.
+    rv.setTextViewTextSize(R.id.w1_clock_time, TypedValue.COMPLEX_UNIT_DIP, minOf(layout.timeSp * scale, maxTimeDp))
     rv.setTextColor(R.id.w1_clock_date, secondary.toArgb())
     rv.setTextViewTextSize(R.id.w1_clock_date, TypedValue.COMPLEX_UNIT_SP, (if (layout == ClockLayout.FULL) 16f else 13f) * scale)
     when (options.hourFormat) {

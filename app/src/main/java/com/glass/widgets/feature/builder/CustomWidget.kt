@@ -94,7 +94,16 @@ class CustomWidget : GlassAppWidget<BuilderRenderData>(WidgetType.CUSTOM) {
 
     @Composable
     private fun MissingLayout(palette: GlassPalette) {
+        val sz = LocalSize.current
+        val compact = sz.height.value < 100f || sz.width.value < 100f
         Column(GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically, horizontalAlignment = Alignment.CenterHorizontally) {
+            if (compact) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("✨", style = palette.text(16f, align = TextAlign.Center))
+                    if (sz.width.value >= 100f) Text(" Choisir une composition", style = palette.text(12f, FontWeight.Bold), maxLines = 1)
+                }
+                return@Column
+            }
             Text("✨", style = palette.text(18f, align = TextAlign.Center))
             Text("Choisir une composition", style = palette.text(12f, FontWeight.Bold, align = TextAlign.Center), maxLines = 2)
         }

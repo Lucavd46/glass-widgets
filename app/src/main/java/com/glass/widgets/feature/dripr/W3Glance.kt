@@ -81,9 +81,10 @@ object W3Glance {
     /** Message d'état vide explicite avec action. */
     @Composable
     fun Empty(title: String, message: String, palette: GlassPalette, cta: String? = null, action: Action? = null) {
+        val compact = androidx.glance.LocalSize.current.height.value < 160f
         Column(GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically, horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(title, style = palette.title(14f).copy(textAlign = TextAlign.Center), maxLines = 2)
-            Text(message, style = palette.caption(11f).copy(textAlign = TextAlign.Center), maxLines = 4)
+            Text(title, style = palette.title(14f).copy(textAlign = TextAlign.Center), maxLines = if (compact) 1 else 2)
+            Text(message, style = palette.caption(11f).copy(textAlign = TextAlign.Center), maxLines = if (compact) 2 else 4)
             if (cta != null && action != null) {
                 androidx.glance.layout.Spacer(GlanceModifier.size(6.dp))
                 Pill(cta, action, palette, strong = true)

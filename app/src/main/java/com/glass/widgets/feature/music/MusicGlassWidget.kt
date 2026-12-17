@@ -112,12 +112,14 @@ private fun NoAccessContent(layout: MusicLayout, palette: GlassPalette) {
             }
         }
     } else {
+        val compact = androidx.glance.LocalSize.current.width.value < 200f
         Column(GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
-            Text("🎧 Music Glass", style = palette.title(15f))
-            Spacer(GlanceModifier.height(6.dp))
-            Text("Pour afficher et contrôler la musique en cours, autorisez l'accès aux notifications.", style = palette.caption(11f), maxLines = 3)
-            Spacer(GlanceModifier.height(8.dp))
-            PillButton("Autoriser l'accès aux notifications", action, palette)
+            Text("🎧 Music Glass", style = palette.title(if (compact) 13f else 15f), maxLines = 1)
+            Spacer(GlanceModifier.height(if (compact) 3.dp else 6.dp))
+            Text(if (compact) "Autorisez l'accès aux notifications pour voir la musique." else "Pour afficher et contrôler la musique en cours, autorisez l'accès aux notifications.",
+                style = palette.caption(11f), maxLines = if (compact) 2 else 3)
+            Spacer(GlanceModifier.height(if (compact) 4.dp else 8.dp))
+            PillButton(if (compact) "Autoriser" else "Autoriser l'accès aux notifications", action, palette)
         }
     }
 }

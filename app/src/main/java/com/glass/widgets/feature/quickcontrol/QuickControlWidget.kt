@@ -175,9 +175,10 @@ private fun Tile(t: TileModel, palette: GlassPalette, action: Action, compact: B
         verticalAlignment = Alignment.CenterVertically,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        if (t.icon != null) Image(ImageProvider(t.icon), contentDescription = null, modifier = GlanceModifier.size(if (compact) 22.dp else 28.dp))
-        else Text(t.emoji, style = palette.text(if (compact) 18f else 22f, color = fg, align = TextAlign.Center))
-        Text(t.title, style = palette.text(11f, FontWeight.Medium, color = fg, align = TextAlign.Center), maxLines = 1)
+        val tiny = androidx.glance.LocalSize.current.height.value < 150f && compact
+        if (t.icon != null) Image(ImageProvider(t.icon), contentDescription = null, modifier = GlanceModifier.size(if (compact) 20.dp else 28.dp))
+        else Text(t.emoji, style = palette.text(if (compact) 16f else 22f, color = fg, align = TextAlign.Center))
+        if (!tiny) Text(t.title, style = palette.text(11f, FontWeight.Medium, color = fg, align = TextAlign.Center), maxLines = 1)
         if (!compact && t.state != null) Text(t.state, style = palette.text(11f, color = fg.copy(alpha = 0.75f), align = TextAlign.Center), maxLines = 1)
     }
 }
