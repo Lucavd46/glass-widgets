@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Présentation (premier lancement) -->
+    <string name="ui_onb_skip">Passer</string>
+    <string name="ui_onb_prev">Précédent</string>
+    <string name="ui_onb_next">Suivant</string>
+    <string name="ui_onb_start">Commencer</string>
+    <string name="ui_onb_1_title">Des widgets en verre</string>
+    <string name="ui_onb_1_body">Horloge, météo, musique, colis, transports… Des widgets vivants pour votre écran d\'accueil, alimentés par vos vraies données.</string>
+    <string name="ui_onb_2_title">À votre style</string>
+    <string name="ui_onb_2_body">Couleurs, transparence, reflets, police : chaque widget posé se règle séparément dans le Widget Studio. Créez aussi vos propres compositions.</string>
+    <string name="ui_onb_3_title">Pensé pour tous</string>
+    <string name="ui_onb_3_body">Grandes zones tactiles, texte agrandi, contraste élevé, animations réduites. Vos données restent sur votre téléphone. Les autorisations sont toutes facultatives.</string>
+</resources>
