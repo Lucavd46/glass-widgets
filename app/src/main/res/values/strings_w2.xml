@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w2_focus_channel_name">Minuteur Focus</string>
+    <string name="w2_focus_channel_desc">Fin des sessions de concentration et des pauses</string>
+</resources>
