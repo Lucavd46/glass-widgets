@@ -45,7 +45,7 @@ class JarvisAi(private val http: OkHttpClient) {
     suspend fun ask(cfg: AiConfig, apiKey: String?, question: String): AiResult = withContext(Dispatchers.IO) {
         if (cfg.provider == AiProvider.NONE || apiKey.isNullOrBlank() || cfg.model.isBlank()) return@withContext AiResult.NotConfigured
         val client = http.newBuilder().callTimeout(45, TimeUnit.SECONDS).cache(null).build()
-        val req = when (cfg.provider) {
+        val built = runCatching { when (cfg.provider) {
             AiProvider.ANTHROPIC -> {
                 val base = cfg.baseUrl.ifBlank { AiConfig.ANTHROPIC_BASE }.trimEnd('/')
                 val body = buildJsonObject {
@@ -70,8 +70,7 @@ class JarvisAi(private val http: OkHttpClient) {
                     .post(body.toString().toRequestBody(JSON))
             }
             AiProvider.NONE -> return@withContext AiResult.NotConfigured
-        }
-        val built = runCatching { req.build() }.getOrElse { return@withContext AiResult.Error("URL de base invalide") }
+        }.build() }.getOrElse { return@withContext AiResult.Error("URL de base invalide") }
         try {
             client.newCall(built).execute().use { r ->
                 val text = r.body?.string().orEmpty()

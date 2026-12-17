@@ -1,0 +1,7 @@
+﻿stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station
+GARE,Nancy Gare,48.6899,6.1743,1,
+GARE_A,Nancy Gare,48.6899,6.1743,0,GARE
+GARE_B,Nancy Gare,48.6900,6.1745,0,GARE
+STAN,Place Stanislas,48.6936,6.1832,0,
+FAC,"Faculté, Lettres",48.6800,6.1700,0,
+OTHER,Arrêt lointain,48.70,6.20,0,

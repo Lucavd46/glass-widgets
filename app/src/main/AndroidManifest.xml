@@ -17,6 +17,13 @@
     <!-- PERMISSIONS W3 (DRIPR & streetwear) -->
     <!-- /PERMISSIONS W3 -->
     <!-- PERMISSIONS W4 (organisation) -->
+    <!-- Aucune permission supplémentaire : réseau, agenda, notifications et démarrage sont déclarés par le socle.
+         Visibilité ciblée (Android 11+) : moteur de synthèse vocale et reconnaissance vocale pour JARVIS. -->
+    <queries>
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+        <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
+    </queries>
     <!-- /PERMISSIONS W4 -->
     <!-- PERMISSIONS S (studio & app) -->
     <!-- /PERMISSIONS S -->
@@ -169,6 +176,23 @@
         <!-- /COMPONENTS W3 -->
 
         <!-- COMPONENTS W4 (organisation) -->
+        <activity
+            android:name=".feature.jarvis.JarvisVoiceActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:label="JARVIS"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <receiver android:name=".feature.jarvis.JarvisAlarmReceiver" android:exported="false" />
+        <receiver android:name=".feature.campus.CampusReminderReceiver" android:exported="false" />
+        <receiver android:name=".feature.jarvis.W4BootReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
         <!-- /COMPONENTS W4 -->
 
         <!-- COMPONENTS S (studio & app) -->

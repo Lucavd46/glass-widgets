@@ -85,8 +85,8 @@ class CommandParser(private val zone: ZoneId = ZoneId.systemDefault(), private v
             if (h in 0..23 && min in 0..59) time = LocalTime.of(h, min)
         }
 
-        val text = body.trim().trim(',', '.', '!', ' ').replace(Regex("\\s+"), " ")
-            .replace(Regex("^(de |d'|que |qu')", RegexOption.IGNORE_CASE), "")
+        val text = body.trim().trim(',', '.', '!', ' ', ':', ';').replace(Regex("\\s+"), " ")
+            .replace(Regex("^(de |d'|que |qu'|à )", RegexOption.IGNORE_CASE), "")
             .replace(Regex(" (à|a|de|pour)$", RegexOption.IGNORE_CASE), "")
             .trim().ifEmpty { "Rappel" }
 
