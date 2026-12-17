@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Socle : réseau (météo, API), localisation approximative (météo locale, facultative), calendrier (import), notifications -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- PERMISSIONS W1 (système & multimédia) -->
+    <!-- /PERMISSIONS W1 -->
+    <!-- PERMISSIONS W2 (quotidien) -->
+    <!-- /PERMISSIONS W2 -->
+    <!-- PERMISSIONS W3 (DRIPR & streetwear) -->
+    <!-- /PERMISSIONS W3 -->
+    <!-- PERMISSIONS W4 (organisation) -->
+    <!-- /PERMISSIONS W4 -->
+    <!-- PERMISSIONS S (studio & app) -->
+    <!-- /PERMISSIONS S -->
+
+    <!-- Détection des applis installées (Social Hub, Quick Control, Night Mode) : requêtes ciblées, pas QUERY_ALL_PACKAGES -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".app.GlassApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.GlassWidgets"
+        android:enableOnBackInvokedCallback="true"
+        tools:targetApi="35">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".app.WidgetConfigureActivity"
+            android:exported="true"
+            android:theme="@style/Theme.GlassWidgets">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <receiver android:name=".app.PinCallbackReceiver" android:exported="false" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- ===== Widgets ===== -->
+        <receiver android:name=".feature.clock.SmartClockWidgetReceiver" android:exported="true" android:label="@string/widget_smart_clock_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_smart_clock" />
+        </receiver>
+        <receiver android:name=".feature.music.MusicGlassWidgetReceiver" android:exported="true" android:label="@string/widget_music_glass_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_music_glass" />
+        </receiver>
+        <receiver android:name=".feature.memories.MemoriesWidgetReceiver" android:exported="true" android:label="@string/widget_memories_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_memories" />
+        </receiver>
+        <receiver android:name=".feature.battery.BatteryHubWidgetReceiver" android:exported="true" android:label="@string/widget_battery_hub_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_battery_hub" />
+        </receiver>
+        <receiver android:name=".feature.dripr.DriprDailyWidgetReceiver" android:exported="true" android:label="@string/widget_dripr_daily_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_dripr_daily" />
+        </receiver>
+        <receiver android:name=".feature.concert.ConcertRadarWidgetReceiver" android:exported="true" android:label="@string/widget_concert_radar_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_concert_radar" />
+        </receiver>
+        <receiver android:name=".feature.parcel.ParcelTrackerWidgetReceiver" android:exported="true" android:label="@string/widget_parcel_tracker_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_parcel_tracker" />
+        </receiver>
+        <receiver android:name=".feature.jarvis.JarvisWidgetReceiver" android:exported="true" android:label="@string/widget_jarvis_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_jarvis" />
+        </receiver>
+        <receiver android:name=".feature.campus.SmartCampusWidgetReceiver" android:exported="true" android:label="@string/widget_smart_campus_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_smart_campus" />
+        </receiver>
+        <receiver android:name=".feature.quickcontrol.QuickControlWidgetReceiver" android:exported="true" android:label="@string/widget_quick_control_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_quick_control" />
+        </receiver>
+        <receiver android:name=".feature.activity.DynamicActivityWidgetReceiver" android:exported="true" android:label="@string/widget_dynamic_activity_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_dynamic_activity" />
+        </receiver>
+        <receiver android:name=".feature.sneakers.SneakerRotationWidgetReceiver" android:exported="true" android:label="@string/widget_sneaker_rotation_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_sneaker_rotation" />
+        </receiver>
+        <receiver android:name=".feature.social.SocialHubWidgetReceiver" android:exported="true" android:label="@string/widget_social_hub_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_social_hub" />
+        </receiver>
+        <receiver android:name=".feature.night.NightModeWidgetReceiver" android:exported="true" android:label="@string/widget_night_mode_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_night_mode" />
+        </receiver>
+        <receiver android:name=".feature.transport.SmartTransportWidgetReceiver" android:exported="true" android:label="@string/widget_smart_transport_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_smart_transport" />
+        </receiver>
+        <receiver android:name=".feature.focus.FocusWidgetReceiver" android:exported="true" android:label="@string/widget_focus_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_focus" />
+        </receiver>
+        <receiver android:name=".feature.drops.DropRadarWidgetReceiver" android:exported="true" android:label="@string/widget_drop_radar_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_drop_radar" />
+        </receiver>
+        <receiver android:name=".feature.dayprogress.DayProgressWidgetReceiver" android:exported="true" android:label="@string/widget_day_progress_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_day_progress" />
+        </receiver>
+        <receiver android:name=".feature.builder.CustomWidgetReceiver" android:exported="true" android:label="@string/widget_custom_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_custom" />
+        </receiver>
+
+        <!-- COMPONENTS W1 (système & multimédia) -->
+        <!-- /COMPONENTS W1 -->
+
+        <!-- COMPONENTS W2 (quotidien) -->
+        <!-- /COMPONENTS W2 -->
+
+        <!-- COMPONENTS W3 (DRIPR & streetwear) -->
+        <!-- /COMPONENTS W3 -->
+
+        <!-- COMPONENTS W4 (organisation) -->
+        <!-- /COMPONENTS W4 -->
+
+        <!-- COMPONENTS S (studio & app) -->
+        <!-- /COMPONENTS S -->
+    </application>
+</manifest>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_smart_clock_name">Smart Clock</string>
+    <string name="widget_smart_clock_desc">Horloge, date et météo</string>
+    <string name="widget_music_glass_name">Music Glass</string>
+    <string name="widget_music_glass_desc">Lecteur multimédia en cours</string>
+    <string name="widget_memories_name">Memories</string>
+    <string name="widget_memories_desc">Vos photos en rotation</string>
+    <string name="widget_battery_hub_name">Battery Hub</string>
+    <string name="widget_battery_hub_desc">Batteries du téléphone et accessoires</string>
+    <string name="widget_dripr_daily_name">DRIPR Daily</string>
+    <string name="widget_dripr_daily_desc">Tenue streetwear du jour</string>
+    <string name="widget_concert_radar_name">Concert Radar</string>
+    <string name="widget_concert_radar_desc">Prochains concerts et soirées</string>
+    <string name="widget_parcel_tracker_name">Parcel Tracker</string>
+    <string name="widget_parcel_tracker_desc">Suivi de colis</string>
+    <string name="widget_jarvis_name">JARVIS</string>
+    <string name="widget_jarvis_desc">Briefing et assistant</string>
+    <string name="widget_smart_campus_name">Smart Campus</string>
+    <string name="widget_smart_campus_desc">Prochain cours et devoirs</string>
+    <string name="widget_quick_control_name">Quick Control</string>
+    <string name="widget_quick_control_desc">Commandes rapides</string>
+    <string name="widget_dynamic_activity_name">Dynamic Activity</string>
+    <string name="widget_dynamic_activity_desc">Capsule d\'activités</string>
+    <string name="widget_sneaker_rotation_name">Sneaker Rotation</string>
+    <string name="widget_sneaker_rotation_desc">Paire du jour</string>
+    <string name="widget_social_hub_name">Social Hub</string>
+    <string name="widget_social_hub_desc">Raccourcis réseaux sociaux</string>
+    <string name="widget_night_mode_name">Night Mode</string>
+    <string name="widget_night_mode_desc">Votre soirée</string>
+    <string name="widget_smart_transport_name">Smart Transport</string>
+    <string name="widget_smart_transport_desc">Bus et trams Stan</string>
+    <string name="widget_focus_name">Focus</string>
+    <string name="widget_focus_desc">Pomodoro et tâches</string>
+    <string name="widget_drop_radar_name">Drop Radar</string>
+    <string name="widget_drop_radar_desc">Sorties streetwear</string>
+    <string name="widget_day_progress_name">Day Progress</string>
+    <string name="widget_day_progress_desc">Progression du jour</string>
+    <string name="widget_custom_name">Widget perso</string>
+    <string name="widget_custom_desc">Créé avec le Builder</string>
+</resources>
