@@ -28,8 +28,8 @@ import androidx.compose.material.icons.filled.CreateNewFolder
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
@@ -293,11 +293,11 @@ private fun PhotoEditor(photo: PhotoEntity, config: WidgetInstanceConfig?, repo:
         }
         Spacer(Modifier.height(10.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            GlassIconButton(Icons.Filled.KeyboardArrowLeft, "Décaler le cadrage vers la gauche", { update(p.copy(focusX = p.focusX - 0.05f)) })
+            GlassIconButton(Icons.AutoMirrored.Filled.KeyboardArrowLeft, "Décaler le cadrage vers la gauche", { update(p.copy(focusX = p.focusX - 0.05f)) })
             GlassIconButton(Icons.Filled.KeyboardArrowUp, "Décaler le cadrage vers le haut", { update(p.copy(focusY = p.focusY - 0.05f)) })
             GlassIconButton(Icons.Filled.CenterFocusStrong, "Recentrer", { update(p.copy(focusX = 0.5f, focusY = 0.5f, zoom = 1f)) })
             GlassIconButton(Icons.Filled.KeyboardArrowDown, "Décaler le cadrage vers le bas", { update(p.copy(focusY = p.focusY + 0.05f)) })
-            GlassIconButton(Icons.Filled.KeyboardArrowRight, "Décaler le cadrage vers la droite", { update(p.copy(focusX = p.focusX + 0.05f)) })
+            GlassIconButton(Icons.AutoMirrored.Filled.KeyboardArrowRight, "Décaler le cadrage vers la droite", { update(p.copy(focusX = p.focusX + 0.05f)) })
         }
         Spacer(Modifier.height(10.dp))
         GlassSlider(p.zoom, { update(p.copy(zoom = it)) }, "Zoom", valueRange = CropMath.MIN_ZOOM..CropMath.MAX_ZOOM, step = 0.25f,

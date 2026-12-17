@@ -163,6 +163,37 @@
         <!-- /COMPONENTS W1 -->
 
         <!-- COMPONENTS W2 (quotidien) -->
+        <!-- Focus : fin de phase (alarme inexacte interne, non exportée) -->
+        <receiver
+            android:name=".feature.focus.FocusAlarmReceiver"
+            android:exported="false" />
+        <!-- Focus : replanification de l'alarme après redémarrage / mise à jour -->
+        <receiver
+            android:name=".feature.focus.FocusBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <!-- Day Progress / Focus : réglage manuel de l'heure ou changement de fuseau (diffusions implicites autorisées) -->
+        <receiver
+            android:name=".feature.dayprogress.W2TimeChangeReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <!-- Social Hub : appli désinstallée → raccourci retiré et signalé (diffusion implicite autorisée) -->
+        <receiver
+            android:name=".feature.social.SocialPackageReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_FULLY_REMOVED" />
+                <data android:scheme="package" />
+            </intent-filter>
+        </receiver>
         <!-- /COMPONENTS W2 -->
 
         <!-- COMPONENTS W3 (DRIPR & streetwear) -->
