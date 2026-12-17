@@ -11,6 +11,20 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!-- PERMISSIONS W1 (système & multimédia) -->
+    <!-- Battery Hub : liste des accessoires Bluetooth connectés et lecture de leur batterie (aucun scan). -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Dynamic Activity : bulle flottante optionnelle, activée explicitement par l'utilisateur. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Quick Control : paliers de luminosité (autorisation spéciale accordée par l'utilisateur dans les réglages). -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <!-- Quick Control : appel direct d'un favori, uniquement si l'option est activée (sinon ACTION_DIAL, sans permission). -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <!-- CALL_PHONE / BLUETOOTH_CONNECT ne doivent pas exclure les appareils sans téléphonie ou Bluetooth. -->
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
     <!-- /PERMISSIONS W1 -->
     <!-- PERMISSIONS W2 (quotidien) -->
     <!-- /PERMISSIONS W2 -->
@@ -160,6 +174,41 @@
         </receiver>
 
         <!-- COMPONENTS W1 (système & multimédia) -->
+        <!-- Music Glass / Dynamic Activity : sessions multimédias et notifications des applis choisies. -->
+        <service
+            android:name=".feature.music.MusicListenerService"
+            android:exported="true"
+            android:label="@string/w1_listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+        <!-- Dynamic Activity : bulle flottante (service de premier plan specialUse, démarré uniquement à la demande). -->
+        <service
+            android:name=".feature.activity.BubbleService"
+            android:exported="false"
+            android:label="@string/w1_bubble_service_label"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Bulle flottante optionnelle (fenêtre superposée) affichant le minuteur, la musique en cours et les notifications choisies par l'utilisateur ; activée et arrêtée explicitement par l'utilisateur." />
+        </service>
+        <receiver android:name=".feature.activity.TimerAlarmReceiver" android:exported="false" />
+        <receiver android:name=".feature.activity.ActivityBootReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        <!-- Battery Hub : rafraîchissement sur événements (branchement, connexion d'accessoires) au lieu d'un sondage. -->
+        <receiver android:name=".feature.battery.BatteryEventsReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
+                <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED" />
+            </intent-filter>
+        </receiver>
         <!-- /COMPONENTS W1 -->
 
         <!-- COMPONENTS W2 (quotidien) -->

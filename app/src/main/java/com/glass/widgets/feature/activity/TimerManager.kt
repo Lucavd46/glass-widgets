@@ -121,6 +121,7 @@ class ActivityBootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED) return
         TimerManager.restore(context)
+        runCatching { BubbleService.start(context) }
         TimerManager.refreshWidgetsAsync(context, goAsync())
     }
 }

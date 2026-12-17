@@ -65,6 +65,7 @@ object BatteryEvents {
 /** Branchement/débranchement, connexion/déconnexion d'un accessoire Bluetooth → mise à jour de Battery Hub. */
 class BatteryEventsReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action !in ACTIONS) return
         val pending = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
             try {
@@ -78,6 +79,11 @@ class BatteryEventsReceiver : BroadcastReceiver() {
         }
     }
 }
+
+private val ACTIONS = setOf(
+    Intent.ACTION_POWER_CONNECTED, Intent.ACTION_POWER_DISCONNECTED,
+    "android.bluetooth.device.action.ACL_CONNECTED", "android.bluetooth.device.action.ACL_DISCONNECTED",
+)
 
 class BatteryRefreshWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
