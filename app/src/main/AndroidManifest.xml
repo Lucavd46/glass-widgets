@@ -246,6 +246,15 @@
         <!-- /COMPONENTS W2 -->
 
         <!-- COMPONENTS W3 (DRIPR & streetwear) -->
+        <!-- Rappels Drop Radar / Concert Radar (AlarmManager inexact) -->
+        <receiver android:name=".feature.drops.W3ReminderReceiver" android:exported="false" />
+        <!-- Replanification des rappels après redémarrage ou mise à jour de l'app -->
+        <receiver android:name=".feature.drops.W3BootReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
         <!-- /COMPONENTS W3 -->
 
         <!-- COMPONENTS W4 (organisation) -->
