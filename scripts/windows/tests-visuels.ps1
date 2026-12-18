@@ -68,11 +68,12 @@ function Launch-App {
 
 function Run-Instrumentation([string]$class, [string]$label) {
     $adb = Get-Adb
-    $out = & $adb shell am instrument -w -r -e class $class "$GlassTestPackage/androidx.test.runner.AndroidJUnitRunner" 2>&1 | Out-String
+    # Attention : PowerShell ne distingue pas la casse, une variable locale « $out » masquerait le dossier $Out.
+    $instrOutput = & $adb shell am instrument -w -r -e class $class "$GlassTestPackage/androidx.test.runner.AndroidJUnitRunner" 2>&1 | Out-String
     $safe = ($label -replace '[^\w\-]', '_')
-    $out | Set-Content -Encoding UTF8 (Join-Path $Out "instrumentes\$safe.txt")
-    if ($out -match 'OK \((\d+) tests?\)') { Add-Result $label 'RÉUSSI' "$($matches[1]) test(s) instrumenté(s)"; return $true }
-    $fail = ([regex]::Matches($out, 'INSTRUMENTATION_STATUS: stack=([^\r\n]+)') | Select-Object -First 1 | ForEach-Object { $_.Groups[1].Value })
+    $instrOutput | Set-Content -Encoding UTF8 (Join-Path $Out "instrumentes\$safe.txt")
+    if ($instrOutput -match 'OK \((\d+) tests?\)') { Add-Result $label 'RÉUSSI' "$($matches[1]) test(s) instrumenté(s)"; return $true }
+    $fail = ([regex]::Matches($instrOutput, 'INSTRUMENTATION_STATUS: stack=([^\r\n]+)') | Select-Object -First 1 | ForEach-Object { $_.Groups[1].Value })
     Add-Result $label 'ÉCHEC' ("voir instrumentes\$safe.txt " + $fail)
     return $false
 }

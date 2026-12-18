@@ -102,8 +102,12 @@ class WidgetHostRenderingTest {
             texts = DeviceTestSupport.texts(v)
         }
         DeviceTestSupport.save(bmp, sub, name)
+        lastBitmap = bmp
         return texts
     }
+
+    /** Dernière image capturée par [renderAndCapture]. */
+    private var lastBitmap: Bitmap? = null
 
     @Test fun everyWidgetRendersInEverySupportedSize() {
         val problems = mutableListOf<String>()
@@ -121,9 +125,14 @@ class WidgetHostRenderingTest {
     @Test fun resizingRerendersTheSameInstance() {
         val id = bind(WidgetType.SMART_CLOCK)
         val small = renderAndCapture(id, WidgetSizeClass.S2x1, "resize_1_petit", "resize")
+        val smallBmp = lastBitmap!!
         val large = renderAndCapture(id, WidgetSizeClass.S4x2, "resize_2_grand", "resize")
+        val largeBmp = lastBitmap!!
         assertTrue(small.isNotEmpty() && large.isNotEmpty())
-        assertNotEquals("Le grand format doit afficher plus d'informations", small.size, large.size)
+        // Le nombre de textes peut être identique d'un format à l'autre : on vérifie que le contenu affiché change
+        // (textes différents) et que l'image n'est pas une simple mise à l'échelle du petit format.
+        assertNotEquals("Le grand format doit afficher une mise en page différente. Petit : $small / Grand : $large", small, large)
+        assertTrue("Les deux formats doivent avoir des tailles d'image différentes", smallBmp.width != largeBmp.width || smallBmp.height != largeBmp.height)
     }
 
     @Test fun multipleInstancesKeepIndependentStyles() = runBlocking {

@@ -19,11 +19,12 @@ function Find-AndroidSdk {
 function Get-Adb { Join-Path (Find-AndroidSdk) 'platform-tools\adb.exe' }
 function Get-EmulatorExe { Join-Path (Find-AndroidSdk) 'emulator\emulator.exe' }
 
+# Fonction simple (sans bloc param) : tous les arguments, y compris ceux qui commencent par « - » (-W, -r, -e…),
+# sont transmis tels quels à adb au lieu d'être interprétés comme paramètres PowerShell.
 function Invoke-Adb {
-    param([Parameter(ValueFromRemainingArguments = $true)] [string[]] $AdbArgs)
     $adb = Get-Adb
-    $out = & $adb @AdbArgs 2>&1
-    return ($out | Out-String)
+    $adbOutput = & $adb @args 2>&1
+    return ($adbOutput | Out-String)
 }
 
 function Get-OnlineDevice {
